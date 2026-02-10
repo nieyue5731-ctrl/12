@@ -1,0 +1,184 @@
+/* ═══════════════════════════════════════════════════════════════
+   Crafting Panel
+   ═══════════════════════════════════════════════════════════════ */
+
+#crafting-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#crafting-overlay.open {
+    display: flex;
+}
+
+#crafting-panel {
+    display: flex;
+    width: min(720px, 94vw);
+    max-height: 85vh;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(20, 20, 45, 0.95), rgba(12, 12, 30, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 5;
+    transition: background 0.15s;
+}
+
+.close-btn:hover {
+    background: rgba(255, 60, 60, 0.3);
+    color: #fff;
+}
+
+.craft-list-container {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 18px;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.craft-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 12px;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 8px;
+}
+
+.craft-slot {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    border: 2px solid rgba(100, 100, 150, 0.3);
+    background: rgba(30, 30, 50, 0.6);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.craft-slot canvas {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.craft-slot:hover {
+    border-color: rgba(162, 155, 254, 0.5);
+    background: rgba(40, 40, 65, 0.8);
+}
+
+.craft-slot.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 234, 167, 0.4);
+}
+
+.craft-slot.can-craft {
+    border-color: rgba(76, 175, 80, 0.5);
+}
+
+.craft-details {
+    flex: 0 0 240px;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.preview-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(30, 30, 50, 0.5);
+    display: grid;
+    place-items: center;
+}
+
+.preview-box canvas {
+    image-rendering: pixelated;
+}
+
+.item-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+}
+
+.item-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+    line-height: 1.4;
+}
+
+.ingredients-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ingredient {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+}
+
+.ingredient.missing { color: rgba(255, 100, 100, 0.8); }
+.ing-count.ok { color: rgba(100, 255, 100, 0.8); }
+.ing-count.bad { color: rgba(255, 100, 100, 0.8); }
+
+.craft-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.1s;
+}
+
+.craft-btn:hover:not(:disabled) { filter: brightness(1.15); }
+.craft-btn:active:not(:disabled) { transform: scale(0.97); }
+.craft-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

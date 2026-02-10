@@ -1,0 +1,66 @@
+/* ═══════════════════════════════════════════════════════════════
+   Visual Effects - Glass surfaces, ambient, performance
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Glass Surface Mixin (unified backdrop-filter) ── */
+.glass-surface {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-bd);
+}
+
+/* ── Ambient Particles ── */
+#ambient-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+/* ── Performance CSS ── */
+.low-perf #ambient-particles,
+.low-perf .vfx-layer {
+    display: none;
+}
+
+#tu-perf-stats {
+    font-family: monospace;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .stat-bar .fill::after {
+        animation: none;
+    }
+
+    #loading .progress-fill {
+        animation: none;
+    }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+/* ── Contain for performance ── */
+#game {
+    contain: strict;
+}
+
+#ui {
+    contain: layout style;
+}

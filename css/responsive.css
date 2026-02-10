@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════════════
+   Responsive / Breakpoint Adjustments
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+    .ux-panel {
+        padding: 20px 16px;
+    }
+
+    .ux-actions {
+        flex-direction: column;
+    }
+
+    #crafting-panel {
+        flex-direction: column;
+    }
+
+    .craft-details {
+        flex: 0 0 auto;
+    }
+
+    #inventory-panel {
+        flex-direction: column;
+    }
+
+    .inv-right {
+        flex: 0 0 auto;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .inv-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .inv-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    #hotbar {
+        gap: 4px;
+        padding: 8px 10px;
+    }
+
+    .slot {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .stat-bar .bar {
+        width: 160px;
+    }
+}
